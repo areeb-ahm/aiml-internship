@@ -1,6 +1,15 @@
-## 17 Dec — Day 2
-1. Wrote MyLogisticRegression in NumPy from scratch.
-2. Learned sigmoid, vectorized gradient descent, and X.T usage in dw.
-3. Fixed AttributeError (weight vs weights) by reading traceback.
-4. Files: src/logistic_regression.py.
-5. Next: compare with scikit-learn and run baseline CV experiments.
+# Daily Log
+
+## Day 1 (15 Dec) — EDA & Data Pipeline
+1. Built EDA on Telco Churn (7043 × 21) in `notebooks/01_eda.ipynb`.
+2. Fixed `TotalCharges` (`object` → `float64`) with `pd.to_numeric(errors="coerce")` and dropped 11 NaNs (7032 × 21).
+3. Found 73%/27% class imbalance; plotted Contract vs Churn; wrote 3 churn hypotheses.
+4. Created `src/data.py` (`load_data`, `clean_data` with `pathlib`) and passed `pytest` unit test.
+5. Wrote `docs/01_eda_summary.md`; configured `.gitignore` to exclude `data/`.
+
+## Day 2 (17 Dec) — Supervised Learning & Logistic Regression
+1. Implemented `MyLogisticRegression` from scratch in NumPy (`src/logistic_regression.py`).
+2. Learned sigmoid, vectorized gradient descent, and why `X.T` is needed in `dw`.
+3. Debugged `AttributeError` (`weight` vs `weights`) using traceback and verified output `[0 0 1 1]`.
+4. Fixed Git tracking of large dataset (`git rm --cached -r data/`).
+5. Next: baseline models + stratified 5-fold CV + leakage demo in `src/train_baseline.py`.
