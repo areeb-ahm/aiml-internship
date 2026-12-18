@@ -18,3 +18,10 @@
 - LogReg best baseline (ROC-AUC 0.812, F1 0.534); Dummy 0.735 acc but 0 recall.
 - Proved leakage inflates CV accuracy to 1.000.
 - Saved results in docs/day2_baseline_results.md.
+
+## Day 3 — Metrics, Pipelines, Tuning, Calibration
+1. Compared Normal vs Balanced LogReg with leak-free ColumnTransformer+Pipeline (ROC-AUC 0.845; balanced recall 0.553→0.802).
+2. Tuned LogReg with Optuna 50 trials maximizing PR-AUC; best PR-AUC 0.657 (near linear ceiling).
+3. Plotted calibration curve (Brier 0.138) and cost-matrix threshold sweep (FN=$100, FP=$10 → best t=0.05).
+4. Wrote metric-choice justification in docs/day3_metrics_and_tuning.md; saved calibration plot.
+5. Next: Day 4 — tree ensembles, feature engineering, SHAP explainability.

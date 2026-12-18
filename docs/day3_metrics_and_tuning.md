@@ -15,3 +15,11 @@
 
 ## Metric Choice (One Paragraph)
 For churn, the positive class (`Churn=Yes`) is 26.5% of customers. Accuracy is misleading because a Dummy model that predicts "No" for everyone already gets ~73.5% accuracy while catching zero churners. The business cost of a **false negative** (missing a churner who then leaves) is much higher than a **false positive** (sending a retention offer to someone who would have stayed). Therefore I use **PR-AUC / Average Precision** as the primary metric because it focuses on the positive class under class imbalance. As a secondary operational metric, I use **Recall** at a chosen threshold, and I select the threshold from a cost matrix rather than default 0.5.
+
+## Calibration and Threshold (Day 3 Lab 4)
+- Brier score: **0.138** (lower is better)
+- Calibration curve saved at `docs/calibration_curve.png`
+- Cost assumption: FN (missed churner) = $100, FP (wasted offer) = $10
+- Cost-optimal threshold from sweep: **0.05** (Total cost 7,050; FP=655, FN=5)
+- At default 0.50: Total cost 17,590 (FP=109, FN=165)
+- Practical note: 0.05 creates many false alarms; business capacity may justify a higher threshold (e.g., 0.15–0.20).
